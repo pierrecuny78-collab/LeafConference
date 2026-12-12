@@ -1,12 +1,10 @@
 # LeafConference
 
-Application Android Kotlin + Jetpack Compose.
+Application Android de préparation de conférences et événements.
 
-## Première version
-- Création et classement par catégorie.
+- Programme personnel par catégorie.
+- Notes de lieu et d’organisation.
 - Bibliothèque locale persistante.
-- Partage de contenu et suppression des éléments.
-- Fonctionnement hors ligne.
+- Partage et suppression des événements.
 
-## Compilation
-GitHub Actions compile l'APK debug à chaque push.
+GitHub Actions compile l’APK debug.

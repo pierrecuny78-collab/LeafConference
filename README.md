@@ -8,3 +8,24 @@ Application Android de préparation de conférences et événements.
 - Partage et suppression des événements.
 
 GitHub Actions compile l’APK debug.
+
+## Version 0.2.0 — conférences et présentations complètes
+
+Territoire concentré : conférences à suivre, programme personnel, présentations
+à donner, orateurs, lieux et logistique, préparation, questions et débats,
+dans une bibliothèque visible dès l'entrée (recherche, catégories, favoris,
+récents, aléatoire).
+
+- Minuteur de présentation (3 à 45 min, alertes orange/rouge) et prompteur
+  défilant intégrés à l'écran d'accueil.
+- Programme personnel : sessions cochées, durée totale, éléments à préparer.
+- 34 contenus de départ modifiables (programme, présentations, préparation…).
+- Fiches complètes : statut, favori, note, étoiles, durée, lien d'inscription
+  ouvrable, partage, duplication.
+- Personnalisation : thèmes, couleurs, grille dense, mode sûr.
+- Export/import JSON (fusion sans doublons), journal de crash intégré.
+- Aucune perte de données : l'ancien format 0.1.0
+  (`leafconference_local`/`entries`) est relu exactement et tenu à jour.
+
+Limite honnête : pas de billetterie ni de rappels système ; le lien
+d'inscription se met dans la fiche et s'ouvre depuis le détail.

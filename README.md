@@ -29,3 +29,12 @@ récents, aléatoire).
 
 Limite honnête : pas de billetterie ni de rappels système ; le lien
 d'inscription se met dans la fiche et s'ouvre depuis le détail.
+
+## Version 0.3.0 — plus de fonctions, plus fluide
+
+- Nouvelles catégories, modèles d'ajout rapide et 18 fiches de départ supplémentaires (ajoutées une seule fois à la mise à jour, sans toucher aux fiches existantes ni ressusciter les anciennes graines supprimées).
+- Panneau spécial enrichi propre à ce Leaf (voir l'écran d'accueil).
+- Fluidité : recherche différée et indexée (cache borné), liste paginée (60 par 60), sauvegarde et import/export en arrière-plan, curseur enregistré au lever du doigt, animations légères, mode calme et sûr.
+- Enlevé : l'onglet Ajouter qui doublonnait le bouton +, le pied de territoire en bas de liste (reste dans les Réglages).
+- Nouveaux filtres (À moi, Notés), tris (favoris d'abord, valeur ↑), nuage d'étiquettes cliquable, export CSV, copie de la liste, répartition par catégorie, alerte titres en double.
+- Installer par-dessus l'ancienne version, sans désinstaller.

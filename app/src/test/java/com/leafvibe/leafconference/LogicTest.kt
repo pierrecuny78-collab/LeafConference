@@ -88,4 +88,45 @@ class LogicTest {
         assertEquals("en cours", timerState(200, 300))
     }
 
+    @Test fun nouveautes030() {
+        val seeds = AppConfig.seeds()
+        assertTrue("au moins 50 fiches de départ", seeds.size >= 50)
+        assertTrue("nouvelles graines présentes", seeds.count { it.id % 1000 >= 100 } >= 18)
+        assertTrue(AppConfig.categories.size >= 16)
+        assertTrue(AppConfig.quickAdds.isNotEmpty())
+        assertTrue(AppConfig.quickAdds.all { it.second in AppConfig.categories })
+        // fusion 0.3.0 : seules les nouvelles graines absentes sont ajoutées
+        val existing = seeds.filter { it.id % 1000 < 100 }.drop(3) +
+            item(999999, "Ma fiche à moi")
+        val missing = missingNewSeeds(existing, seeds)
+        assertEquals(seeds.count { it.id % 1000 >= 100 }, missing.size)
+        assertTrue(missing.none { it.title == "Ma fiche à moi" })
+        assertEquals(0, missingNewSeeds(existing + missing, seeds).size)
+        // filtres et tris 0.3.0
+        val items = listOf(item(1, "a", fav = true, rating = 2, value = 5.0),
+                           item(2, "b", rating = 0, value = 1.0))
+        assertEquals(listOf("a"), filterItems(items, "", "Tout", "Tous", QuickFilter.NOTED, SortMode.AZ).map { it.title })
+        assertEquals("b", filterItems(items, "", "Tout", "Tous", QuickFilter.TOUS, SortMode.VALEUR_ASC).first().title)
+        assertEquals("a", filterItems(items, "", "Tout", "Tous", QuickFilter.FAVORIS, SortMode.FAVORIS).first().title)
+        // étiquettes, doublons, exports
+        val tagged = listOf(item(1, "X").copy(tags = listOf("maison", "énergie")),
+                            item(2, "x").copy(tags = listOf("maison")))
+        assertEquals("maison" to 2, topTags(tagged).first())
+        assertEquals(listOf("x"), duplicateTitles(tagged))
+        assertTrue(csvExport(tagged).startsWith("Titre;Catégorie"))
+        assertTrue(csvExport(tagged).lines().size == 3)
+        assertTrue(textList("Test", tagged).contains("• X"))
+        // index de recherche borné et cohérent après modification
+        val it1 = item(7, "Énergie solaire", updated = 1)
+        assertTrue(matches(it1, "energie"))
+        assertFalse(matches(it1.copy(title = "Autre", updated = 2), "energie"))
+    }
+
+    @Test fun planQuatreTemps() {
+        val plan = planSegments(20)
+        assertEquals(20, plan.sumOf { it.second })
+        assertEquals(listOf("Accroche", "Problème", "Solution", "Conclusion"), plan.map { it.first })
+        assertEquals(5, planSegments(5).sumOf { it.second })
+        assertTrue(FLASH_QUESTIONS.size >= 6)
+    }
 }

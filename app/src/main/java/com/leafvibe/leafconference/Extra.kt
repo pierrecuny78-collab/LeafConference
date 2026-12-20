@@ -94,5 +94,74 @@ fun ExtraPanel(items: List<LeafItem>, text: Color, muted: Color, accent: Color,
                 OutlinedButton(onClick = { prompterOn = false }) { Text("Stop") }
             }
         }
+        ExtraMore(items, text, muted, accent, update, open)
+    }
+}
+
+/** Découpage d'une présentation en 4 temps : accroche 10 %, problème 30 %,
+ *  solution 40 %, conclusion 20 % (minutes, somme = durée totale). */
+fun planSegments(totalMinutes: Int): List<Pair<String, Int>> {
+    val total = totalMinutes.coerceAtLeast(1)
+    val accroche = (total * 0.10).toInt().coerceAtLeast(1)
+    val probleme = (total * 0.30).toInt()
+    val solution = (total * 0.40).toInt()
+    val conclusion = (total - accroche - probleme - solution).coerceAtLeast(0)
+    return listOf("Accroche" to accroche, "Problème" to probleme,
+        "Solution" to solution, "Conclusion" to conclusion)
+}
+
+val FLASH_QUESTIONS = listOf(
+    "Quel est le point le plus important à retenir ?",
+    "Qu'est-ce qui pourrait faire échouer cette idée ?",
+    "Un exemple concret, s'il vous plaît ?",
+    "Comment le sait-on ? Quelles sont les preuves ?",
+    "Qu'est-ce qui change dès demain matin ?",
+    "Qui est concerné en premier ?",
+    "Quel est le coût, en temps et en argent ?",
+    "Que répondriez-vous à votre principal contradicteur ?"
+)
+
+@Composable
+fun ExtraMore(items: List<LeafItem>, text: Color, muted: Color, accent: Color,
+              update: (LeafItem) -> Unit, open: (LeafItem) -> Unit) {
+    var planMin by remember { mutableIntStateOf(20) }
+    var flashIdx by remember { mutableIntStateOf(-1) }
+    HorizontalDivider()
+    Text("Plan de présentation en 4 temps :", color = text, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        listOf(5, 10, 20, 45).forEach { min ->
+            FilterChip(selected = planMin == min, onClick = { planMin = min },
+                label = { Text("$min min", fontSize = 12.sp) })
+        }
+    }
+    Text(planSegments(planMin).joinToString(" · ") { "${it.first} ${it.second} min" },
+        color = muted, fontSize = 12.sp)
+    val program = items.filter { it.on }
+    if (program.isNotEmpty()) {
+        val done = program.count { it.status == "Terminé" }
+        Text("Programme coché : $done/${program.size} terminé(s)", color = text, fontSize = 12.sp)
+        LinearProgressIndicator(
+            progress = { if (program.isEmpty()) 0f else done.toFloat() / program.size },
+            color = accent, modifier = Modifier.fillMaxWidth())
+        program.take(6).forEach { item ->
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Checkbox(checked = item.status == "Terminé",
+                    onCheckedChange = { checked ->
+                        update(item.copy(status = if (checked) "Terminé" else "Confirmé")) },
+                    colors = CheckboxDefaults.colors(checkedColor = accent))
+                TextButton(onClick = { open(item) }) {
+                    Text(item.title + if (item.value > 0) " · ${item.value.toInt()} min" else "",
+                        fontSize = 13.sp)
+                }
+            }
+        }
+    }
+    HorizontalDivider()
+    Text("Question flash — pour préparer les questions du public ou relancer un débat :",
+        color = muted, fontSize = 12.sp)
+    if (flashIdx >= 0)
+        Text("« ${FLASH_QUESTIONS[flashIdx]} »", color = text, fontSize = 15.sp, fontWeight = FontWeight.Bold)
+    OutlinedButton(onClick = { flashIdx = kotlin.random.Random.nextInt(FLASH_QUESTIONS.size) }) {
+        Text("Tirer une question flash")
     }
 }
